@@ -1,0 +1,80 @@
+# Chainlit configuration for Morocco Economic Insights
+# https://docs.chainlit.io/backend/config/overview
+
+[project]
+# Whether to enable telemetry (default: true)
+enable_telemetry = false
+
+# List of environment variables to be provided by each user to use the app.
+user_env = []
+
+# Duration (in seconds) during which the session is saved when the connection is lost
+session_timeout = 3600
+
+# Enable third parties caching (e.g LangChain cache)
+cache = false
+
+# Authorized origins (CORS)
+allow_origins = ["*"]
+
+[features]
+# Show the prompt playground
+prompt_playground = false
+
+# Process and display HTML in messages. This can be a security risk (XSS).
+unsafe_allow_html = false
+
+# Process and display mathematical expressions. This can clash with "$" sign in messages.
+latex = false
+
+# Authorize users to spontaneously upload files with messages
+auto_tag_thread = true
+
+[features.spontaneous_file_upload]
+enabled = false
+
+[UI]
+# Name of the assistant
+name = "Morocco Economic Insights"
+
+# Show the readme while the conversation is empty
+show_readme_as_default = false
+
+# Description of the app and chatbot. This is used for HTML tags
+description = "Ask natural-language questions about Moroccan economic indicators sourced from the World Bank Open Data API."
+
+# Large size content are by default collapsed for a cleaner ui
+default_collapse_content = true
+
+# Hide the chain of thought details from the user in the UI
+hide_cot = true
+
+# Specify a CSS file that can be used to customize the user interface
+custom_css = "/public/theme.css"
+
+# Override default MUI light theme. (Check theme.ts)
+[UI.theme.light]
+background = "#FAFAFA"
+paper = "#FFFFFF"
+
+[UI.theme.light.primary]
+main = "#006233"
+dark = "#004D27"
+light = "#1F8551"
+
+[UI.theme.light.text]
+primary = "#1A1A1A"
+secondary = "#4A4A4A"
+
+# Override default MUI dark theme. (Check theme.ts)
+[UI.theme.dark]
+background = "#1A1A1A"
+paper = "#262626"
+
+[UI.theme.dark.primary]
+main = "#C1272D"
+dark = "#8C1D22"
+light = "#D44A4F"
+
+[meta]
+generated_by = "1.1.0"

@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ── Minimalist editorial design system ──────────────────────────────────── */
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "SF Mono", "JetBrains Mono", monospace;
+  --font-serif: var(--font-serif), "Newsreader", "Lyon Text", "Playfair Display", serif;
+
+  /* Warm monochrome canvas */
+  --color-canvas: #fbfbfa;
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-ink-soft: #2f3437;
+  --color-ink-muted: #787774;
+  --color-rule: #eaeaea;
+  --color-rule-soft: rgba(0, 0, 0, 0.06);
+
+  /* Muted pastel accents */
+  --color-tag-red-bg: #fdebec;
+  --color-tag-red-fg: #9f2f2d;
+  --color-tag-blue-bg: #e1f3fe;
+  --color-tag-blue-fg: #1f6c9f;
+  --color-tag-green-bg: #edf3ec;
+  --color-tag-green-fg: #346538;
+  --color-tag-yellow-bg: #fbf3db;
+  --color-tag-yellow-fg: #956400;
+
+  /* Re-export shadcn tokens against our palette */
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-canvas);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-canvas);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-canvas);
+  --color-accent-foreground: var(--color-ink);
+  --color-border: var(--color-rule);
+  --color-input: var(--color-rule);
+  --color-ring: var(--color-ink-muted);
+  --color-destructive: #9f2f2d;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-ink-soft);
+    background: var(--color-canvas);
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink-soft);
+  }
+
+  ::selection {
+    background: #fbf3db;
+    color: #111111;
+  }
+}
+
+/* ── Editorial markdown styles (used by .md-body wrapper) ─────────────────── */
+
+.md-body {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+}
+
+.md-body > * + * {
+  margin-top: 0.85em;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-weight: 500;
+  margin-top: 1.4em;
+}
+
+.md-body h1 { font-size: 1.4rem; }
+.md-body h2 { font-size: 1.2rem; }
+.md-body h3 { font-size: 1.05rem; }
+
+.md-body strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.md-body em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f4f4f3;
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.md-body ul,
+.md-body ol {
+  padding-left: 1.25em;
+}
+
+.md-body ul {
+  list-style: none;
+}
+
+.md-body ul > li {
+  position: relative;
+  padding-left: 1em;
+}
+
+.md-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 1px;
+  background: var(--color-ink-muted);
+}
+
+.md-body ol {
+  list-style: decimal;
+}
+
+.md-body li + li {
+  margin-top: 0.35em;
+}
+
+.md-body a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms;
+}
+
+.md-body a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.md-body blockquote {
+  border-left: 2px solid var(--color-rule);
+  padding: 0.2em 0 0.2em 1em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+/* Tables — editorial, ledger-like */
+.md-body .table-wrap {
+  margin: 1.25em 0;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.md-body thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-canvas);
+}
+
+.md-body tbody td {
+  padding: 0.6rem 1rem;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.md-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.md-body tbody tr:hover td {
+  background: #fafaf9;
+}
+
+/* Quiet scroll-entry */
+@keyframes md-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.md-fade {
+  animation: md-fade-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}

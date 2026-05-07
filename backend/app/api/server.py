@@ -1,0 +1,218 @@
+"""
+FastAPI server exposing the Vanna 2.0 agent as a REST API for the prompt-kit frontend.
+
+Run:  .venv\Scripts\python.exe -m uvicorn backend.app.api.server:app --port 8080 --reload
+
+Endpoints:
+  POST /api/chat      — ask a question, get answer + chart + data
+  GET  /api/cache     — cache stats
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import re
+from pathlib import Path
+
+# Load env before importing anything that reads env vars
+from dotenv import load_dotenv
+
+_env = Path(__file__).resolve().parent.parent.parent.parent / ".env.local"
+if _env.exists():
+    load_dotenv(_env)
+
+os.environ.setdefault("LLM_PROVIDER", "opencode_zen")
+os.environ.setdefault("SQL_MODEL", "minimax-m2.5-free")
+os.environ.setdefault("SQLITE_PATH", "data/morocco.db")
+os.environ.setdefault("LOG_LEVEL", "WARNING")
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from backend.app.rag.vanna_client import chat, _send_message_async
+from backend.app.rag.cache import get_cache
+
+logger = logging.getLogger("api.server")
+
+app = FastAPI(title="Morocco Economic Insights API", version="0.2.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ── Schemas ───────────────────────────────────────────────────────────────────
+
+
+class HistoryTurn(BaseModel):
+    role: str  # "user" | "assistant"
+    content: str
+
+
+class ChatRequest(BaseModel):
+    question: str
+    history: list[HistoryTurn] = []
+    mode: str | None = None  # "lookup" | "trend" | "compare" | "define" | "forecast"
+
+
+class FeedbackRequest(BaseModel):
+    conversation_id: str
+    message_index: int
+    question: str
+    answer: str
+    rating: str  # "up" | "down"
+    comment: str = ""
+    mode: str | None = None
+
+
+class ChatResponse(BaseModel):
+    text: str
+    chart: dict | None = None
+    cached: bool = False
+    latency_s: float = 0.0
+
+
+class CacheStats(BaseModel):
+    entries: int
+    total_hits: int
+    avg_cold_latency_s: float
+
+
+# ── Routes ───────────────────────────────────────────────────────────────────
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+async def chat_endpoint(req: ChatRequest):
+    """Ask the Vanna 2.0 agent a question."""
+    logger.info("chat[%s]: %s", req.mode or "default", req.question[:80])
+    hist = [{"role": h.role, "content": h.content} for h in req.history] or None
+    result = await _send_message_async(req.question, history=hist, mode=req.mode)
+
+    text = _extract_clean_text(result)
+    chart = _extract_chart(result)
+
+    return ChatResponse(
+        text=text,
+        chart=chart,
+        cached=result.get("_from_cache", False),
+        latency_s=result.get("_latency_s", 0.0),
+    )
+
+
+FEEDBACK_PATH = Path(os.environ.get("FEEDBACK_PATH", "data/feedback.csv"))
+
+
+@app.post("/api/feedback")
+async def feedback_endpoint(req: FeedbackRequest):
+    """Append a thumbs-up / thumbs-down rating to a CSV log.
+
+    The CSV is the audit trail for thesis evaluation. Schema:
+      timestamp_iso, conversation_id, message_index, mode, rating,
+      question, answer, comment
+    """
+    import csv
+    from datetime import datetime, timezone
+
+    FEEDBACK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    new_file = not FEEDBACK_PATH.exists()
+    with FEEDBACK_PATH.open("a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if new_file:
+            writer.writerow([
+                "timestamp_iso", "conversation_id", "message_index",
+                "mode", "rating", "question", "answer", "comment",
+            ])
+        writer.writerow([
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            req.conversation_id,
+            req.message_index,
+            req.mode or "",
+            req.rating,
+            req.question.replace("\n", " ").strip()[:500],
+            req.answer.replace("\n", " ").strip()[:1500],
+            req.comment.replace("\n", " ").strip()[:500],
+        ])
+    logger.info("feedback %s on %s/%d", req.rating, req.conversation_id, req.message_index)
+    return {"ok": True}
+
+
+@app.get("/api/cache", response_model=CacheStats)
+async def cache_stats():
+    """Return cache statistics."""
+    stats = get_cache().stats()
+    return CacheStats(**stats)
+
+
+# ── Text extraction ──────────────────────────────────────────────────────────
+
+
+def _extract_clean_text(result: dict) -> str:
+    raw = result.get("raw_components", []) or []
+    candidate_texts: list[str] = []
+    for comp in raw:
+        if not isinstance(comp, dict):
+            continue
+        rc = comp.get("rich_component") or {}
+        if not isinstance(rc, dict):
+            continue
+        comp_type = str(rc.get("type", ""))
+        if "text" not in comp_type.lower() and "TEXT" not in comp_type:
+            continue
+        sc = comp.get("simple_component") or {}
+        text = sc.get("text", "") if isinstance(sc, dict) else ""
+        text = text.strip()
+        if not text:
+            continue
+        lower = text.lower()
+        skip = [
+            "processing your request", "tool completed successfully",
+            "tool failed", "executing tools", "response complete",
+            "results saved to file", "important: for visualize_data",
+            "created visualization from", "year,value",
+        ]
+        if any(p in lower for p in skip):
+            continue
+        if re.match(r'^[\d\.,\s\n\r\-]+$', text):
+            continue
+        candidate_texts.append(text)
+
+    return candidate_texts[-1].strip() if candidate_texts else ""
+
+
+# ── Chart extraction ─────────────────────────────────────────────────────────
+
+
+def _extract_chart(result: dict) -> dict | None:
+    """Return Vanna's ChartComponent.data verbatim — it's already a Plotly JSON
+    dict ({data: [...], layout: {...}}) that Plotly.js can render directly."""
+    raw = result.get("raw_components", []) or []
+    for comp in raw:
+        if not isinstance(comp, dict):
+            continue
+        rc = comp.get("rich_component") or {}
+        if not isinstance(rc, dict):
+            continue
+        if "chart" not in str(rc.get("type", "")).lower():
+            continue
+        data = rc.get("data") or {}
+        if isinstance(data, dict) and data.get("data"):
+            layout = data.get("layout") or {}
+            if isinstance(layout, dict):
+                layout.setdefault("template", "plotly_white")
+                layout.setdefault("margin", {"l": 40, "r": 20, "t": 40, "b": 40})
+                layout.setdefault("hovermode", "x unified")
+                data["layout"] = layout
+            return data
+    return None
+
+
+# ── Main ─────────────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("backend.app.api.server:app", host="0.0.0.0", port=8080, reload=True)

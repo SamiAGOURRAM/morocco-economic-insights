@@ -1,0 +1,48 @@
+# Secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+.env
+.mypy_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Data
+data/*.db
+data/*.bin
+data/*.parquet
+data/chroma_db/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docs output
+docs/thesis/*.pdf
+docs/thesis/*.aux
+docs/thesis/*.bbl
+docs/thesis/*.blg

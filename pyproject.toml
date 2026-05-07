@@ -1,0 +1,68 @@
+[tool.poetry]
+name = "morocco-economic-insights"
+version = "0.1.0"
+description = "Intelligent Economic Insights: A RAG System for Moroccan Market Analysis"
+authors = ["Yassine <yassine@example.com>"]
+readme = "README.md"
+packages = [{ include = "app", from = "backend" }]
+exclude = ["tests", "eval", "docs", "notebooks"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+# Core Vanna 2.0
+vanna = { extras = ["chromadb", "openai", "fastapi"], version = ">=2.0.0,<3.0.0" }
+
+# ETL / Data
+requests = "^2.31.0"
+sqlite-utils = "^3.36"
+pandas = "^2.1.4"
+numpy = "^1.26.3"
+plotly = "^5.18.0"
+# kaleido removed: no Windows wheels for 0.2.x; not required for runtime chart rendering.
+# If you need PNG export for thesis screenshots, install manually: `pip install -U kaleido`
+
+# Agent: Vanna 2.0 has its own ReAct loop — no LangGraph/LangChain needed.
+
+# Web UI
+chainlit = ">=2.0.0,<3.0.0"
+
+# API (FastAPI version pinned by Chainlit + Vanna 2.0)
+fastapi = ">=0.115.3,<0.116"
+uvicorn = { extras = ["standard"], version = ">=0.27.0,<1.0" }
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+python-dotenv = "^1.0.0"
+
+# Embeddings
+sentence-transformers = "^2.2.2"
+
+# Eval
+pyyaml = "^6.0.1"
+
+[tool.poetry.group.dev]
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.4"
+pytest-asyncio = "^0.23.3"
+mypy = "^1.8.0"
+ruff = "^0.3.0"
+httpx = ">=0.28.0,<1.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501", "B028", "UP007"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]

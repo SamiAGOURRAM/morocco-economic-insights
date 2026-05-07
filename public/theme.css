@@ -1,0 +1,169 @@
+/* Morocco Economic Insights — Custom Chainlit Theme
+   Chainlit 2.x  |  Palette: green #006233, red #C1272D, sand #F5E6CA */
+
+:root {
+  --morocco-green: #006233;
+  --morocco-green-hover: #004D27;
+  --morocco-red: #C1272D;
+  --morocco-sand: #F5E6CA;
+  --morocco-sand-light: #FAF3E0;
+  --morocco-gold: #D4A017;
+}
+
+/* ── Base typography ─────────────────────────────────────────────────── */
+:root {
+  --chakra-fonts-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Welcome / README screen ─────────────────────────────────────────── */
+.prose {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #2D2D2D;
+}
+
+/* ── User message bubbles ─────────────────────────────────────────────── */
+.user-message {
+  background-color: var(--morocco-sand-light) !important;
+  border-left: 4px solid var(--morocco-green) !important;
+  border-radius: 12px 12px 4px 12px !important;
+  padding: 12px 16px !important;
+  max-width: 85%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ── Assistant message bubbles ────────────────────────────────────────── */
+.assistant-message {
+  background-color: #FFFFFF !important;
+  border-left: 4px solid var(--morocco-red) !important;
+  border-radius: 12px 12px 12px 4px !important;
+  padding: 12px 16px !important;
+  max-width: 85%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ── SQL / tool result steps ───────────────────────────────────────────── */
+.step-tool {
+  background: linear-gradient(135deg, var(--morocco-green) 0%, #1F8551 100%) !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+  border: none !important;
+}
+
+.step-tool .MuiChip-label {
+  color: white !important;
+}
+
+/* ── Thinking indicator ───────────────────────────────────────────────── */
+.thinking {
+  color: #666;
+  font-style: italic;
+}
+
+/* ── Action / button row ──────────────────────────────────────────────── */
+.action-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.action-button {
+  background: linear-gradient(135deg, var(--morocco-green) 0%, #1F8551 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,98,51,0.25);
+}
+
+.action-button:hover {
+  background: linear-gradient(135deg, var(--morocco-green-hover) 0%, #0F6B3A 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,98,51,0.3);
+}
+
+/* ── Plotly chart container ────────────────────────────────────────────── */
+[data-testid="plotly-chart"],
+.plotly {
+  border-radius: 12px !important;
+  border: 1px solid #E5E5E5 !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+  margin: 12px 0 !important;
+}
+
+/* ── Dataframe table ──────────────────────────────────────────────────── */
+table.dataframe {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E5E5E5;
+}
+
+table.dataframe th {
+  background: var(--morocco-green) !important;
+  color: white !important;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+table.dataframe td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+table.dataframe tr:nth-child(even) {
+  background: var(--morocco-sand-light);
+}
+
+/* ── Code blocks (SQL shown to user) ──────────────────────────────────── */
+pre {
+  background-color: #1E1E1E !important;
+  border-left: 4px solid var(--morocco-red) !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 12px 16px !important;
+  font-size: 13px !important;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--morocco-sand-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--morocco-green);
+  border-radius: 3px;
+}
+
+/* ── Chainlit watermark removal ────────────────────────────────────────── */
+.watermark {
+  display: none !important;
+}
+
+/* ── Footer / attribution ─────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  padding: 8px;
+  margin-top: 16px;
+}

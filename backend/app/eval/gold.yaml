@@ -1,0 +1,480 @@
+questions:
+  # ── LOOKUP (15) ─────────────────────────────────────────────────────────────
+  - id: l001
+    category: lookup
+    question: What was Morocco's GDP in 2022?
+    expected_indicator: NY.GDP.MKTP.CD
+    expected_year: 2022
+    tolerance: 1000000000.0
+    difficulty: 1
+
+  - id: l002
+    category: lookup
+    question: What is Morocco's current unemployment rate?
+    expected_indicator: SL.UEM.TOTL.ZS
+    expected_year: latest
+    tolerance: 2.0
+    difficulty: 1
+
+  - id: l003
+    category: lookup
+    question: Show me inflation in 2021
+    expected_indicator: FP.CPI.TOTL.ZG
+    expected_year: 2021
+    tolerance: 1.0
+    difficulty: 1
+
+  - id: l004
+    category: lookup
+    question: What is Morocco's total population?
+    expected_indicator: SP.POP.TOTL
+    expected_year: latest
+    tolerance: 500000.0
+    difficulty: 1
+
+  - id: l005
+    category: lookup
+    question: GDP per capita in 2020
+    expected_indicator: NY.GDP.PCAP.CD
+    expected_year: 2020
+    tolerance: 500.0
+    difficulty: 1
+
+  - id: l006
+    category: lookup
+    question: What was Morocco's exports in 2023?
+    expected_indicator: NE.EXP.GNFS.CD
+    expected_year: 2023
+    tolerance: 1000000000.0
+    difficulty: 1
+
+  - id: l007
+    category: lookup
+    question: What is the Gini index for Morocco?
+    expected_indicator: SI.POV.GINI
+    expected_year: latest
+    tolerance: 5.0
+    difficulty: 1
+
+  - id: l008
+    category: lookup
+    question: Youth unemployment rate in 2022
+    expected_indicator: SL.UEM.YG.ZS
+    expected_year: 2022
+    tolerance: 2.0
+    difficulty: 1
+
+  - id: l009
+    category: lookup
+    question: Government expenditure as % of GDP in 2021
+    expected_indicator: GC.XPN.TOTL.GD.ZS
+    expected_year: 2021
+    tolerance: 2.0
+    difficulty: 2
+
+  - id: l010
+    category: lookup
+    question: What is the current account balance as % of GDP?
+    expected_indicator: BN.CAB.XOKA.GD.ZS
+    expected_year: latest
+    tolerance: 2.0
+    difficulty: 2
+
+  - id: l011
+    category: lookup
+    question: FDI net inflows in 2022
+    expected_indicator: BX.GRD.NGCD.GD.ZS
+    expected_year: 2022
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: l012
+    category: lookup
+    question: Urban population percentage in 2020
+    expected_indicator: SP.URB.TOTL.IN.ZS
+    expected_year: 2020
+    tolerance: 1.0
+    difficulty: 1
+
+  - id: l013
+    category: lookup
+    question: Consumer price index 2021
+    expected_indicator: FP.CPI.TOTL
+    expected_year: 2021
+    tolerance: 5.0
+    difficulty: 1
+
+  - id: l014
+    category: lookup
+    question: Labour force total
+    expected_indicator: SL.TLF.TOTL.IN
+    expected_year: latest
+    tolerance: 200000.0
+    difficulty: 1
+
+  - id: l015
+    category: lookup
+    question: Health expenditure per capita 2021
+    expected_indicator: SH.XPD.CHEX.PP.CD
+    expected_year: 2021
+    tolerance: 100.0
+    difficulty: 2
+
+  # ── AGGREGATION (15) ────────────────────────────────────────────────────────
+  - id: a001
+    category: aggregation
+    question: Average inflation over the last 10 years
+    expected_indicator: FP.CPI.TOTL.ZG
+    expected_metric: avg
+    year_range: [2014, 2024]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a002
+    category: aggregation
+    question: Total government revenue as % of GDP (average 2018-2022)
+    expected_indicator: GC.REV.XGRT.GD.ZS
+    expected_metric: avg
+    year_range: [2018, 2022]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a003
+    category: aggregation
+    question: Maximum unemployment rate 2010-2023
+    expected_indicator: SL.UEM.TOTL.ZS
+    expected_metric: max
+    year_range: [2010, 2023]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a004
+    category: aggregation
+    question: Minimum GDP growth 2000-2024
+    expected_indicator: NY.GDP.MKTP.KD.ZG
+    expected_metric: min
+    year_range: [2000, 2024]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a005
+    category: aggregation
+    question: Sum of exports 2019-2022
+    expected_indicator: NE.EXP.GNFS.CD
+    expected_metric: sum
+    year_range: [2019, 2022]
+    tolerance: 5000000000.0
+    difficulty: 3
+
+  - id: a006
+    category: aggregation
+    question: Average trade balance 2015-2022
+    expected_indicator: BN.CAB.XOKA.GD.ZS
+    expected_metric: avg
+    year_range: [2015, 2022]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a007
+    category: aggregation
+    question: Count of years with GDP growth above 3%
+    expected_indicator: NY.GDP.MKTP.KD.ZG
+    expected_metric: count_above
+    threshold: 3.0
+    year_range: [2000, 2024]
+    difficulty: 3
+
+  - id: a008
+    category: aggregation
+    question: Average labour force participation rate 2015-2023
+    expected_indicator: SL.TLF.CACT.ZS
+    expected_metric: avg
+    year_range: [2015, 2023]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a009
+    category: aggregation
+    question: Total FDI inflows 2010-2020
+    expected_indicator: BX.GRD.NGCD.GD.ZS
+    expected_metric: sum
+    year_range: [2010, 2020]
+    tolerance: 5.0
+    difficulty: 3
+
+  - id: a010
+    category: aggregation
+    question: Average poverty headcount ratio 2010-2022
+    expected_indicator: SI.POV.DDAY
+    expected_metric: avg
+    year_range: [2010, 2022]
+    tolerance: 2.0
+    difficulty: 2
+
+  - id: a011
+    category: aggregation
+    question: Mean urbanisation rate 2000-2024
+    expected_indicator: SP.URB.TOTL.IN.ZS
+    expected_metric: avg
+    year_range: [2000, 2024]
+    tolerance: 1.0
+    difficulty: 2
+
+  - id: a012
+    category: aggregation
+    question: Average education expenditure 2015-2022
+    expected_indicator: SE.XPD.TOTL.GD.ZS
+    expected_metric: avg
+    year_range: [2015, 2022]
+    tolerance: 0.5
+    difficulty: 2
+
+  - id: a013
+    category: aggregation
+    question: Cumulative trade deficit 2018-2022
+    expected_indicator: BN.CAB.XOKA.CD
+    expected_metric: sum
+    year_range: [2018, 2022]
+    tolerance: 1000000000.0
+    difficulty: 3
+
+  - id: a014
+    category: aggregation
+    question: Max inflation 2000-2024
+    expected_indicator: FP.CPI.TOTL.ZG
+    expected_metric: max
+    year_range: [2000, 2024]
+    tolerance: 2.0
+    difficulty: 2
+
+  - id: a015
+    category: aggregation
+    question: Average mortality rate under-5 2010-2022
+    expected_indicator: SH.DYN.MORT
+    expected_metric: avg
+    year_range: [2010, 2022]
+    tolerance: 2.0
+    difficulty: 2
+
+  # ── TREND (15) ───────────────────────────────────────────────────────────────
+  - id: t001
+    category: trend
+    question: How has GDP evolved from 2000 to 2024?
+    expected_indicator: NY.GDP.MKTP.CD
+    year_range: [2000, 2024]
+    direction: positive
+    difficulty: 2
+
+  - id: t002
+    category: trend
+    question: Show unemployment rate trend over the last decade
+    expected_indicator: SL.UEM.TOTL.ZS
+    year_range: [2014, 2024]
+    direction: any
+    difficulty: 2
+
+  - id: t003
+    category: trend
+    question: Trade balance trend 2010-2023
+    expected_indicator: BN.CAB.XOKA.GD.ZS
+    year_range: [2010, 2023]
+    direction: any
+    difficulty: 2
+
+  - id: t004
+    category: trend
+    question: How has urban population percentage changed?
+    expected_indicator: SP.URB.TOTL.IN.ZS
+    year_range: [2000, 2024]
+    direction: positive
+    difficulty: 2
+
+  - id: t005
+    category: trend
+    question: Consumer price index evolution 2000-2024
+    expected_indicator: FP.CPI.TOTL
+    year_range: [2000, 2024]
+    direction: positive
+    difficulty: 2
+
+  - id: t006
+    category: trend
+    question: Youth unemployment trend 2015-2023
+    expected_indicator: SL.UEM.YG.ZS
+    year_range: [2015, 2023]
+    direction: any
+    difficulty: 2
+
+  - id: t007
+    category: trend
+    question: GDP per capita growth 2010-2022
+    expected_indicator: NY.GDP.PCAP.KD.ZG
+    year_range: [2010, 2022]
+    direction: any
+    difficulty: 2
+
+  - id: t008
+    category: trend
+    question: Government debt trend 2000-2022
+    expected_indicator: GC.DOD.TOTL.GD.ZS
+    year_range: [2000, 2022]
+    direction: any
+    difficulty: 2
+
+  - id: t009
+    category: trend
+    question: Export growth trend 2010-2023
+    expected_indicator: NE.EXP.GNFS.CD
+    year_range: [2010, 2023]
+    direction: any
+    difficulty: 2
+
+  - id: t010
+    category: trend
+    question: FDI inflows trend 2010-2020
+    expected_indicator: BX.GRD.NGCD.GD.ZS
+    year_range: [2010, 2020]
+    direction: any
+    difficulty: 2
+
+  - id: t011
+    category: trend
+    question: Labour force participation rate trend
+    expected_indicator: SL.TLF.CACT.ZS
+    year_range: [2010, 2023]
+    direction: any
+    difficulty: 2
+
+  - id: t012
+    category: trend
+    question: Population growth trend 2000-2024
+    expected_indicator: SP.POP.GROW
+    year_range: [2000, 2024]
+    direction: any
+    difficulty: 1
+
+  - id: t013
+    category: trend
+    question: Poverty headcount ratio trend 2010-2022
+    expected_indicator: SI.POV.DDAY
+    year_range: [2010, 2022]
+    direction: any
+    difficulty: 2
+
+  - id: t014
+    category: trend
+    question: Under-5 mortality rate trend
+    expected_indicator: SH.DYN.MORT
+    year_range: [2000, 2022]
+    direction: negative
+    difficulty: 2
+
+  - id: t015
+    category: trend
+    question: Gini index trend 2010-2022
+    expected_indicator: SI.POV.GINI
+    year_range: [2010, 2022]
+    direction: any
+    difficulty: 2
+
+  # ── MULTI-HOP (10) ────────────────────────────────────────────────────────────
+  - id: m001
+    category: multi_hop
+    question: Did inflation rise faster than wages?
+    requires: [FP.CPI.TOTL.ZG, SL.EMP.TOTL.SP.ZS]
+    operation: compare
+    difficulty: 4
+
+  - id: m002
+    category: multi_hop
+    question: Compare GDP per capita vs population growth
+    requires: [NY.GDP.PCAP.CD, SP.POP.GROW]
+    operation: ratio
+    difficulty: 4
+
+  - id: m003
+    category: multi_hop
+    question: Is Morocco's trade deficit growing or shrinking?
+    requires: [BN.CAB.XOKA.GD.ZS]
+    operation: trend
+    difficulty: 3
+
+  - id: m004
+    category: multi_hop
+    question: Did government spending increase faster than GDP?
+    requires: [GC.XPN.TOTL.GD.ZS, NY.GDP.MKTP.KD.ZG]
+    operation: compare
+    difficulty: 4
+
+  - id: m005
+    category: multi_hop
+    question: How does current unemployment compare to 2010 levels?
+    requires: [SL.UEM.TOTL.ZS]
+    operation: compare_years
+    difficulty: 3
+
+  - id: m006
+    category: multi_hop
+    question: Population growth vs urbanisation rate
+    requires: [SP.POP.GROW, SP.URB.TOTL.IN.ZS]
+    operation: compare
+    difficulty: 3
+
+  - id: m007
+    category: multi_hop
+    question: Exports vs imports growth rate
+    requires: [NE.EXP.GNFS.CD, NE.IMP.GNFS.CD]
+    operation: ratio
+    difficulty: 4
+
+  - id: m008
+    category: multi_hop
+    question: Tax revenue as % of government revenue
+    requires: [GC.TAX.TOTL.GD.ZS, GC.REV.XGRT.GD.ZS]
+    operation: ratio
+    difficulty: 4
+
+  - id: m009
+    category: multi_hop
+    question: How has the composition of GDP changed (consumption vs investment vs trade)?
+    requires: [NE.CON.TOTL.ZS, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS]
+    operation: multi_series
+    difficulty: 4
+
+  - id: m010
+    category: multi_hop
+    question: Poverty vs Gini index correlation
+    requires: [SI.POV.DDAY, SI.POV.GINI]
+    operation: compare
+    difficulty: 3
+
+  # ── METHODOLOGY (5) ───────────────────────────────────────────────────────────
+  - id: d001
+    category: methodology
+    question: How is the unemployment rate defined?
+    expected_indicator: SL.UEM.TOTL.ZS
+    difficulty: 1
+
+  - id: d002
+    category: methodology
+    question: What does the consumer price index measure?
+    expected_indicator: FP.CPI.TOTL
+    difficulty: 1
+
+  - id: d003
+    category: methodology
+    question: How is GDP calculated by the World Bank?
+    expected_indicator: NY.GDP.MKTP.CD
+    difficulty: 1
+
+  - id: d004
+    category: methodology
+    question: What is the Gini index and how is it measured?
+    expected_indicator: SI.POV.GINI
+    difficulty: 1
+
+  - id: d005
+    category: methodology
+    question: How does the World Bank define current account balance?
+    expected_indicator: BN.CAB.XOKA.GD.ZS
+    difficulty: 1
