@@ -1,3 +1,14 @@
+---
+title: Morocco Economic Insights API
+emoji: 📊
+colorFrom: green
+colorTo: red
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: FastAPI backend for the Morocco Insights chat — World Bank data via Vanna 2.0
+---
+
 # 🇲🇦 Intelligent Economic Insights — Morocco
 
 **Ask natural-language questions about Moroccan economic indicators, sourced from the World Bank Open Data API.**

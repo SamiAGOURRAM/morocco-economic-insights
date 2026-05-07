@@ -22,8 +22,11 @@ dist/
 build/
 *.egg-info/
 
-# Data
-data/*.db
+# Data — keep morocco.db (the indicators DB) but ignore caches & rebuilt artefacts
+data/qa_cache.sqlite
+data/qa_cache.sqlite-shm
+data/qa_cache.sqlite-wal
+data/feedback.csv
 data/*.bin
 data/*.parquet
 data/chroma_db/

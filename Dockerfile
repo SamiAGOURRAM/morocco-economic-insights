@@ -2,33 +2,51 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system deps for sentence-transformers + chromadb
+# System deps for sentence-transformers, chromadb, statsmodels, plotly.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    libgomp1 \
+        build-essential \
+        libgomp1 \
+        curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy only requirements first (layer cache)
+# Hugging Face Spaces runs containers as a non-root `user` with UID 1000.
+# Cache dirs need to be writable by that user — set HOME accordingly.
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH \
+    HF_HOME=/home/user/.cache/huggingface \
+    TRANSFORMERS_CACHE=/home/user/.cache/huggingface \
+    SENTENCE_TRANSFORMERS_HOME=/home/user/.cache/sentence-transformers \
+    PYTHONUNBUFFERED=1
+
+# Copy dependency manifests first for layer caching
 COPY pyproject.toml poetry.lock* ./
 
-# Install Python deps
-RUN pip install poetry && \
-    poetry config virtualenvs.create false && \
-    poetry install --no-interaction --no-ansi --no-root
+RUN pip install --no-cache-dir poetry==1.8.3 \
+ && poetry config virtualenvs.create false \
+ && poetry install --no-interaction --no-ansi --no-root --without dev
 
-# Copy app
+# Copy app code + the indicator database (134 KB)
 COPY backend/ ./backend/
-COPY chainlit_app.py ./
-COPY .env.example ./
+COPY data/morocco.db ./data/morocco.db
 
-# Create data dir
-RUN mkdir -p data
+# Create writable dirs that the agent will populate at runtime
+RUN mkdir -p data/chroma_db /home/user/.cache \
+ && useradd -m -u 1000 user || true \
+ && chown -R 1000:1000 /app /home/user
 
-# Expose Chainlit default port
-EXPOSE 8000
+USER 1000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s \
-    CMD python -c "import requests; requests.get('http://localhost:8000')" || exit 1
+# HF Spaces convention: container must listen on 7860
+ENV PORT=7860 \
+    LLM_PROVIDER=opencode_zen \
+    SQL_MODEL=minimax-m2.5-free \
+    SQLITE_PATH=data/morocco.db \
+    CHROMA_PATH=data/chroma_db \
+    LOG_LEVEL=WARNING
 
-CMD ["chainlit", "run", "chainlit_app.py", "--port", "8000", "--host", "0.0.0.0"]
+EXPOSE 7860
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s \
+    CMD curl -fsS http://localhost:7860/api/health || exit 1
+
+CMD ["uvicorn", "backend.app.api.server:app", "--host", "0.0.0.0", "--port", "7860"]

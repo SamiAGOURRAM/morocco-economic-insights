@@ -38,12 +38,35 @@ logger = logging.getLogger("api.server")
 
 app = FastAPI(title="Morocco Economic Insights API", version="0.2.0")
 
+# CORS — wide open for now. Tighten to the deployed Vercel domain once known.
+_cors_origins = os.environ.get("CORS_ORIGINS", "*").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[o.strip() for o in _cors_origins if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+async def _warm_agent() -> None:
+    """Build the Vanna agent at boot so the first user request doesn't pay
+    the 30–60s cold-start cost (sentence-transformers download, Chroma init,
+    Vanna registration). Failures are logged but don't block startup —
+    the agent will rebuild lazily on demand."""
+    try:
+        from backend.app.rag.vanna_client import get_agent
+        get_agent()
+        logger.info("agent warmed at startup")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("agent warm-up failed (will retry lazily): %s", exc)
+
+
+@app.get("/api/health")
+async def health() -> dict[str, str]:
+    """Lightweight liveness probe — used by HF / Render to keep the box warm
+    and by the frontend to ping before showing the chat."""
+    return {"status": "ok"}
 
 
 # ── Schemas ───────────────────────────────────────────────────────────────────
