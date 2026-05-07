@@ -1,0 +1,19 @@
+# Render Blueprint — deploys the FastAPI backend (free tier)
+# Connect your GitHub repo at: https://dashboard.render.com
+services:
+  - type: web
+    name: morocco-economy-api
+    runtime: python
+    buildCommand: pip install poetry && poetry install --no-dev
+    startCommand: poetry run uvicorn backend.app.api.server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LLM_PROVIDER
+        value: opencode_zen
+      - key: SQL_MODEL
+        value: minimax-m2.5-free
+      - key: SQLITE_PATH
+        value: data/morocco.db
+      - key: LOG_LEVEL
+        value: WARNING
+      - key: OPENCODE_ZEN_API_KEY
+        sync: false  # Set manually in Render dashboard
