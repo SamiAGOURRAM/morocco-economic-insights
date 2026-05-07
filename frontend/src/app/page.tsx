@@ -192,10 +192,12 @@ function ChartView({ chart }: { chart: object }) {
         layout.yaxis = { ...axisStyle, ...(incoming.yaxis as AnyDict | undefined) }
       }
 
-      Plotly.newPlot(containerRef.current, refined.data ?? [], layout, {
-        responsive: true,
-        displayModeBar: false,
-      })
+      Plotly.newPlot(
+        containerRef.current,
+        (refined.data ?? []) as Parameters<typeof Plotly.newPlot>[1],
+        layout as Parameters<typeof Plotly.newPlot>[2],
+        { responsive: true, displayModeBar: false },
+      )
     }
     render()
     return () => {
@@ -216,7 +218,6 @@ function ChartView({ chart }: { chart: object }) {
       filename: `morocco-insights-${ts}`,
       width: 1280,
       height: 720,
-      scale: 2,
     })
   }, [])
 

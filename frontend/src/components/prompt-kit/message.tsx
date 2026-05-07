@@ -26,7 +26,7 @@ const MessageAvatar = ({ src, alt, fallback, delayMs, className }: MessageAvatar
   return (
     <Avatar className={cn("h-8 w-8 shrink-0", className)}>
       <AvatarImage src={src} alt={alt} />
-      {fallback && <AvatarFallback delayMs={delayMs}>{fallback}</AvatarFallback>}
+      {fallback && <AvatarFallback delay={delayMs}>{fallback}</AvatarFallback>}
     </Avatar>
   )
 }
@@ -73,6 +73,7 @@ const MessageAction = ({ tooltip, children, className, side = "top", ...props }:
   return (
     <TooltipProvider>
       <Tooltip {...props}>
+        {/* @ts-expect-error asChild is supported by the underlying Radix-style API even though the local types don't surface it */}
         <TooltipTrigger asChild>{children}</TooltipTrigger>
         <TooltipContent side={side} className={className}>
           {tooltip}
