@@ -48,12 +48,43 @@ app.add_middleware(
 )
 
 
+DB_DOWNLOAD_URL = os.environ.get(
+    "MOROCCO_DB_URL",
+    # Pinned to a commit SHA that still contains the DB. We later remove the
+    # binary from the working tree to satisfy HF Spaces' git, but a raw URL to
+    # a specific SHA stays valid forever.
+    "https://raw.githubusercontent.com/SamiAGOURRAM/morocco-economic-insights/"
+    "7017af8/data/morocco.db",
+)
+
+
+def _ensure_db_present() -> None:
+    """If the SQLite indicators DB is missing (true on first HF Space boot —
+    HF rejects binaries via plain git so we don't ship it in the image), pull
+    it from the public GitHub copy. Idempotent."""
+    db_path = Path(os.environ.get("SQLITE_PATH", "data/morocco.db"))
+    if db_path.exists() and db_path.stat().st_size > 0:
+        return
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    logger.info("morocco.db missing — fetching from %s", DB_DOWNLOAD_URL)
+    import urllib.request
+    with urllib.request.urlopen(DB_DOWNLOAD_URL, timeout=60) as resp:
+        data = resp.read()
+    db_path.write_bytes(data)
+    logger.info("wrote %d bytes to %s", len(data), db_path)
+
+
 @app.on_event("startup")
 async def _warm_agent() -> None:
-    """Build the Vanna agent at boot so the first user request doesn't pay
-    the 30–60s cold-start cost (sentence-transformers download, Chroma init,
+    """Boot-time: (1) make sure the indicators DB exists on disk, then
+    (2) build the Vanna agent so the first user request doesn't pay the
+    30–60s cold-start cost (sentence-transformers download, Chroma init,
     Vanna registration). Failures are logged but don't block startup —
     the agent will rebuild lazily on demand."""
+    try:
+        _ensure_db_present()
+    except Exception as exc:  # noqa: BLE001
+        logger.error("DB download failed: %s", exc)
     try:
         from backend.app.rag.vanna_client import get_agent
         get_agent()

@@ -25,9 +25,10 @@ RUN pip install --no-cache-dir poetry==1.8.3 \
  && poetry config virtualenvs.create false \
  && poetry install --no-interaction --no-ansi --no-root --without dev
 
-# Copy app code + the indicator database (134 KB)
+# Copy app code (the indicator DB is fetched from GitHub on first boot —
+# HF Spaces' git refuses raw binaries without LFS/Xet, so we keep it out of
+# the repo and let `_ensure_db_present()` in server.py download it).
 COPY backend/ ./backend/
-COPY data/morocco.db ./data/morocco.db
 
 # Create writable dirs that the agent will populate at runtime
 RUN mkdir -p data/chroma_db /home/user/.cache \

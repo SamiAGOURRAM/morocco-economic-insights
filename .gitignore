@@ -22,7 +22,11 @@ dist/
 build/
 *.egg-info/
 
-# Data — keep morocco.db (the indicators DB) but ignore caches & rebuilt artefacts
+# Data — every binary stays local only. morocco.db is hosted in the GitHub
+# repo (small enough that GitHub accepts it) and downloaded on first boot by
+# `_ensure_db_present()` because HF Spaces' git refuses raw binaries without
+# Xet/LFS. The cache files regenerate on each run.
+data/morocco.db
 data/qa_cache.sqlite
 data/qa_cache.sqlite-shm
 data/qa_cache.sqlite-wal
