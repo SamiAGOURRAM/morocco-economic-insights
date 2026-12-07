@@ -4,6 +4,14 @@
 *.key
 *.pem
 
+# Local notes and tool settings (not part of the project)
+.claude/
+memory/
+tasks/
+approval.md
+proposal.md
+docs/thesis/
+
 # Node
 frontend/node_modules/
 frontend/.next/

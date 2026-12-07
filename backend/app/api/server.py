@@ -54,7 +54,7 @@ DB_DOWNLOAD_URL = os.environ.get(
     # binary from the working tree to satisfy HF Spaces' git, but a raw URL to
     # a specific SHA stays valid forever.
     "https://raw.githubusercontent.com/SamiAGOURRAM/morocco-economic-insights/"
-    "7017af8/data/morocco.db",
+    "06bee5cc072f2c46ab7da2042b4cf397f4b847e4/data/morocco.db",
 )
 
 
